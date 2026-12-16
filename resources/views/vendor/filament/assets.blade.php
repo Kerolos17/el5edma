@@ -1,5 +1,5 @@
 @if (isset($data))
-    <script>
+    <script nonce="{{ request()->attributes->get('_csp_nonce', '') }}">
         window.filamentData = @js($data)
     </script>
 @endif

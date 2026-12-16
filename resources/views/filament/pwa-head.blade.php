@@ -19,7 +19,7 @@
     .overflow-y-auto, .overflow-auto { -webkit-overflow-scrolling: touch; }
 </style>
 
-<script>
+<script nonce="{{ request()->attributes->get('_csp_nonce', '') }}">
     if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => {
             navigator.serviceWorker.register('/sw-v10.js?v=12')
