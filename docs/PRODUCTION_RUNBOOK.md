@@ -21,7 +21,9 @@ database backup that has not been restored in a rehearsal.
 
 ## Required production services
 
-- PHP 8.4 with `gd`, `intl`, `mbstring`, PDO, and the selected database driver.
+- PHP 8.3 with `gd`, `intl`, `mbstring`, PDO, and the selected database driver.
+  `composer.json` pins the platform to 8.3 (the Hostinger runtime), so
+  dependencies are resolved for 8.3. PHP 8.2 is the minimum; CI also runs on 8.4.
 - MySQL 8+ or PostgreSQL with a dedicated least-privilege application account.
 - HTTPS with the web root pointed only to `public/`.
 - A supervised queue worker: `php artisan queue:work --tries=3 --timeout=90`.
