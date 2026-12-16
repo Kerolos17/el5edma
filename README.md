@@ -34,7 +34,7 @@ Laravel 12 + Livewire 3 ministry management system for Arabic-first church servi
 
 Requirements:
 
-- PHP 8.4 recommended, PHP 8.2 minimum
+- PHP 8.3 (production runtime on Hostinger; `composer.json` pins the platform to 8.3), PHP 8.2 minimum. CI runs on PHP 8.4
 - Composer 2
 - Node.js 20+ and npm
 - SQLite for local development, MySQL/PostgreSQL recommended for production
@@ -49,12 +49,6 @@ php artisan key:generate
 php artisan migrate --seed
 npm run build
 php artisan serve
-```
-
-In this workspace, PHP is available at:
-
-```bash
-.\.tools\php-8.4.20\php.exe artisan test
 ```
 
 ## Test Gates

@@ -11,8 +11,11 @@ use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Single choke point for account states, appended to the web group so it runs
- * on every route: /app, /servant, the Filament panel and the shared
- * auth-only routes (reports, downloads, file access).
+ * on /app, /servant and the shared auth-only routes (reports, downloads, file
+ * access). The Filament panel defines its own middleware stack and does NOT
+ * get this one; it is covered by User::canAccessPanel() (inactive and
+ * suspended users are refused) plus RedirectNonAdmin (open join requests are
+ * sent to the waiting page).
  *
  * - Open join request → the applicant keeps their session but every path is
  *   confined to the waiting page (allowlist below); no data is reachable.

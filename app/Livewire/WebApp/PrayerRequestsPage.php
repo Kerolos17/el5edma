@@ -35,7 +35,7 @@ class PrayerRequestsPage extends PlaceholderPage
             'stats'                            => $this->stats(clone $baseQuery),
             'records'                          => $records,
             'reportCards'                      => collect(),
-            'beneficiaryOptions'               => $this->beneficiaryOptions($user),
+            'beneficiaryOptions'               => $this->lazyOptions($this->beneficiaryFormsOpen(), fn () => $this->beneficiaryOptions($user)),
             'servantOptions'                   => collect(),
             'userRoleOptions'                  => collect(),
             'userServiceGroupOptions'          => collect(),

@@ -8,21 +8,15 @@ use App\Enums\UserRole;
 use App\Models\User;
 use App\Support\WebAppScope;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Collection;
 use Illuminate\View\View;
 
 trait ManagesResourceListing
 {
     public function render(): View
     {
-        $user               = auth()->user();
-        $meta               = $this->meta();
-        $beneficiaryOptions = $this->beneficiaryOptionsQuery()
-            ->orderBy('full_name')
-            ->get(['id', 'full_name', 'code']);
-        $servantOptions = $this->scheduledVisitServantOptionsQuery()
-            ->orderBy('name')
-            ->get(['id', 'name', 'service_group_id']);
-
+        $user      = auth()->user();
+        $meta      = $this->meta();
         $baseQuery = $this->queryForSection($user);
         $records   = $this->applySort(
             $this->applyFilter(
@@ -36,19 +30,37 @@ trait ManagesResourceListing
             'stats'                            => $this->stats($user, clone $baseQuery),
             'records'                          => $records,
             'reportCards'                      => collect(),
-            'beneficiaryOptions'               => $beneficiaryOptions,
-            'servantOptions'                   => $servantOptions,
-            'userRoleOptions'                  => $this->userRoleOptionsForActor($user),
-            'userServiceGroupOptions'          => $this->userServiceGroupOptionsForActor($user),
-            'serviceGroupLeaderOptions'        => $this->serviceGroupLeaderOptions($user),
-            'serviceGroupServiceLeaderOptions' => $this->serviceGroupServiceLeaderOptions($user),
-            'beneficiaryServiceGroupOptions'   => $this->beneficiaryServiceGroupOptions($user),
-            'beneficiaryServantOptions'        => $this->beneficiaryServantOptions($user),
+            'beneficiaryOptions'               => $this->lazyOptions($this->beneficiaryFormsOpen(), fn () => $this->beneficiaryOptionsQuery()->orderBy('full_name')->get(['id', 'full_name', 'code'])),
+            'servantOptions'                   => $this->lazyOptions($this->showScheduledVisitForm, fn () => $this->scheduledVisitServantOptionsQuery()->orderBy('name')->get(['id', 'name', 'service_group_id'])),
+            'userRoleOptions'                  => $this->lazyOptions($this->showUserForm, fn () => $this->userRoleOptionsForActor($user)),
+            'userServiceGroupOptions'          => $this->lazyOptions($this->showUserForm, fn () => $this->userServiceGroupOptionsForActor($user)),
+            'serviceGroupLeaderOptions'        => $this->lazyOptions($this->showServiceGroupForm, fn () => $this->serviceGroupLeaderOptions($user)),
+            'serviceGroupServiceLeaderOptions' => $this->lazyOptions($this->showServiceGroupForm, fn () => $this->serviceGroupServiceLeaderOptions($user)),
+            'beneficiaryServiceGroupOptions'   => $this->lazyOptions($this->showBeneficiaryForm, fn () => $this->beneficiaryServiceGroupOptions($user)),
+            'beneficiaryServantOptions'        => $this->lazyOptions($this->showBeneficiaryForm, fn () => $this->beneficiaryServantOptions($user)),
             'beneficiaryRecordStatusOptions'   => $this->beneficiaryRecordStatusOptions(),
             'medicalFileTypeOptions'           => $this->medicalFileTypeOptions(),
             'visitTypeOptions'                 => $this->visitTypeOptions(),
             'beneficiaryStatusOptions'         => $this->beneficiaryStatusOptions(),
         ]);
+    }
+
+    /**
+     * Dropdown options are only rendered inside modals, so each list is
+     * queried only while a modal that uses it is open.
+     */
+    protected function lazyOptions(bool $needed, callable $load): Collection
+    {
+        return $needed ? $load() : collect();
+    }
+
+    /** Any modal whose form lists the user's beneficiaries is open. */
+    protected function beneficiaryFormsOpen(): bool
+    {
+        return $this->showVisitForm
+            || $this->showPrayerForm
+            || $this->showMedicalFileForm
+            || $this->showScheduledVisitForm;
     }
 
     private function queryForSection(User $user): Builder
