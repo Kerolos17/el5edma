@@ -37,7 +37,7 @@
                     <div class="flex gap-2">
                         <button
                             type="button"
-                            onclick="document.getElementById('profile-photo-input').click()"
+                            x-data x-on:click="document.getElementById('profile-photo-input').click()"
                             class="px-4 py-2 rounded-lg text-sm font-medium bg-primary-600 text-white hover:bg-primary-700 transition"
                             wire:loading.attr="disabled"
                             wire:target="newPhoto"

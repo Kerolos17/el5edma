@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Users\Schemas;
 
 use App\Enums\UserRole;
+use App\Support\InitialsAvatar;
 use Filament\Infolists\Components\IconEntry;
 use Filament\Infolists\Components\ImageEntry;
 use Filament\Infolists\Components\TextEntry;
@@ -22,7 +23,7 @@ class UserInfolist
                         ->label(__('users.profile_photo'))
                         ->disk('public')
                         ->circular()
-                        ->defaultImageUrl(fn ($record) => 'https://ui-avatars.com/api/?name=' . urlencode($record->name) . '&size=96')
+                        ->defaultImageUrl(fn ($record) => InitialsAvatar::dataUri($record->name))
                         ->columnSpanFull(),
 
                     TextEntry::make('name')

@@ -78,7 +78,7 @@
                         <span class="text-xs text-gray-500 dark:text-gray-400 font-bold">{{ __('web_app.profile.service_group') }}</span>
                         <p class="mt-1 text-sm font-bold">{{ $user->serviceGroup?->name ?? __('web_app.fallback.unassigned') }}</p>
                     </div>
-                    @if ($user->personal_code)
+                    @if ($user->role === \App\Enums\UserRole::Servant && $user->personal_code)
                         <div>
                             <span class="text-xs text-gray-500 dark:text-gray-400 font-bold">{{ __('web_app.profile.personal_code') }}</span>
                             <p class="mt-1 font-mono text-sm">{{ $user->personal_code }}</p>

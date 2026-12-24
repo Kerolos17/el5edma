@@ -1027,9 +1027,9 @@
                                     aria-describedby="pw-hint"
                                     class="field-input @error('password') is-error @enderror"
                                     placeholder="{{ __('registration.password_placeholder') }}"
-                                    oninput="checkStrength(this.value)">
+                                    data-strength>
                                 <button type="button" class="pw-toggle" aria-label="{{ __('registration.toggle_pw') }}" aria-pressed="false"
-                                    onclick="togglePw('password', this)">
+                                    data-toggle-pw="password">
                                     <svg id="eye-pw" xmlns="http://www.w3.org/2000/svg" fill="none"
                                         viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
                                         <path stroke-linecap="round" stroke-linejoin="round"
@@ -1067,7 +1067,7 @@
                                     placeholder="{{ __('registration.password_confirmation_placeholder') }}">
                                 <button type="button" class="pw-toggle"
                                     aria-label="{{ __('registration.toggle_pw') }}" aria-pressed="false"
-                                    onclick="togglePw('password_confirmation', this)">
+                                    data-toggle-pw="password_confirmation">
                                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                                         stroke-width="1.8" stroke="currentColor">
                                         <path stroke-linecap="round" stroke-linejoin="round"
@@ -1174,7 +1174,14 @@
         </div>
     @endif
 
-    <script>
+    <script nonce="{{ request()->attributes->get('_csp_nonce', '') }}">
+        document.querySelectorAll('[data-toggle-pw]').forEach(function (btn) {
+            btn.addEventListener('click', function () { togglePw(btn.dataset.togglePw, btn); });
+        });
+        document.querySelectorAll('[data-strength]').forEach(function (input) {
+            input.addEventListener('input', function () { checkStrength(input.value); });
+        });
+
         function togglePw(id, btn) {
             var input = document.getElementById(id);
             var isText = input.type === 'text';

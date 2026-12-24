@@ -250,7 +250,7 @@
                         <div class="wizard-card rounded-2xl px-4 py-3 flex items-center gap-3">
                             <div class="w-11 h-11 rounded-xl overflow-hidden flex-shrink-0">
                                 @if($selectedBeneficiary->photo_url)
-                                    <img src="{{ $selectedBeneficiary->photo_url }}" class="w-full h-full object-cover" alt="{{ $selectedBeneficiary->full_name }}" loading="lazy" decoding="async" onerror="this.remove()">
+                                    <img src="{{ $selectedBeneficiary->photo_url }}" class="w-full h-full object-cover" alt="{{ $selectedBeneficiary->full_name }}" loading="lazy" decoding="async" x-data x-on:error="$el.remove()">
                                 @else
                                     <div class="w-full h-full flex items-center justify-center font-bold wizard-avatar-fallback">
                                         {{ mb_substr($selectedBeneficiary->full_name, 0, 1) }}
@@ -287,7 +287,7 @@
                                         class="w-full text-start wizard-card rounded-2xl px-4 py-3 flex items-center gap-3 hover:shadow-md transition-all duration-200 active:scale-[0.98]">
                                     <div class="w-10 h-10 rounded-xl overflow-hidden flex-shrink-0">
                                         @if($b->photo_url)
-                                            <img src="{{ $b->photo_url }}" class="w-full h-full object-cover" alt="{{ $b->full_name }}" loading="lazy" decoding="async" onerror="this.remove()">
+                                            <img src="{{ $b->photo_url }}" class="w-full h-full object-cover" alt="{{ $b->full_name }}" loading="lazy" decoding="async" x-data x-on:error="$el.remove()">
                                         @else
                                             <div class="w-full h-full flex items-center justify-center font-bold text-sm wizard-avatar-fallback">
                                                 {{ mb_substr($b->full_name, 0, 1) }}
@@ -462,7 +462,7 @@
                         <div class="wizard-card rounded-2xl px-4 py-3 flex items-center gap-3">
                             <div class="w-10 h-10 rounded-xl overflow-hidden flex-shrink-0">
                                 @if($selectedBeneficiary->photo_url)
-                                    <img src="{{ $selectedBeneficiary->photo_url }}" class="w-full h-full object-cover" alt="{{ $selectedBeneficiary->full_name }}" loading="lazy" decoding="async" onerror="this.remove()">
+                                    <img src="{{ $selectedBeneficiary->photo_url }}" class="w-full h-full object-cover" alt="{{ $selectedBeneficiary->full_name }}" loading="lazy" decoding="async" x-data x-on:error="$el.remove()">
                                 @else
                                     <div class="w-full h-full flex items-center justify-center font-bold wizard-avatar-fallback">
                                         {{ mb_substr($selectedBeneficiary->full_name, 0, 1) }}

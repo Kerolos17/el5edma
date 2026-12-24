@@ -12,6 +12,7 @@ use App\Filament\Resources\Beneficiaries\Schemas\BeneficiaryInfolist;
 use App\Filament\Resources\Beneficiaries\Tables\BeneficiariesTable;
 use App\Models\Beneficiary;
 use App\Services\EagerLoadingService;
+use App\Support\InitialsAvatar;
 use BackedEnum;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
@@ -80,7 +81,7 @@ class BeneficiaryResource extends Resource
     public static function getGlobalSearchResultImage(Model $record): ?string
     {
         if (! $record->photo) {
-            return 'https://ui-avatars.com/api/?name=' . urlencode($record->full_name) . '&background=2A9393&color=fff';
+            return InitialsAvatar::dataUri($record->full_name);
         }
 
         return $record->photo_url;

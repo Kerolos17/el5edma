@@ -5,7 +5,16 @@
     $uid = 'registration-url-' . substr(md5($url ?? ''), 0, 8);
 @endphp
 
-<div class="space-y-4">
+<div class="space-y-4" x-data="{
+    copied: false,
+    async copy() {
+        const input = this.$refs.link;
+        try { await navigator.clipboard.writeText(input.value); }
+        catch (e) { input.select(); if (! document.execCommand('copy')) return; }
+        this.copied = true;
+        setTimeout(() => this.copied = false, 2000);
+    },
+}">
     {{-- حقل عرض الرابط --}}
     <div>
         <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2" for="{{ $uid }}">
@@ -14,15 +23,15 @@
         <div class="flex flex-col sm:flex-row gap-2">
             <input type="text" value="{{ $url }}" readonly dir="ltr" autocomplete="off"
                 class="flex-1 min-h-[44px] px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm bg-gray-50 dark:bg-gray-800 dark:text-gray-100 focus:outline-none"
-                id="{{ $uid }}" onclick="this.select()" />
-            <button type="button" onclick="copyRegistrationLink('{{ $uid }}', this)"
+                id="{{ $uid }}" x-ref="link" x-on:click="$el.select()" />
+            <button type="button" x-on:click="copy()"
                 class="min-h-[44px] px-4 py-2 bg-primary-600 text-white text-sm font-medium rounded-lg hover:bg-primary-700 transition-colors flex items-center justify-center gap-2">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                         d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z">
                     </path>
                 </svg>
-                <span>{{ __('service_groups.copy') }}</span>
+                <span x-text="copied ? @js(__('service_groups.copied')) : @js(__('service_groups.copy'))">{{ __('service_groups.copy') }}</span>
             </button>
         </div>
     </div>
@@ -41,49 +50,4 @@
             </span>
         </div>
     </div>
-
-    {{-- JavaScript لنسخ الرابط --}}
-    <script>
-        async function copyRegistrationLink(inputId, btn) {
-            const input = document.getElementById(inputId);
-            if (!input) return;
-
-            const label = btn.querySelector('span');
-            const originalText = label ? label.textContent : '';
-            const doneText = '{{ __('service_groups.copied') }}';
-            const failText = '{{ __('service_groups.copy_failed') }}';
-
-            const flash = (text, ok) => {
-                if (label) {
-                    label.textContent = text;
-                    setTimeout(() => { label.textContent = originalText; }, 2000);
-                }
-                if (window.filament) {
-                    window.filament.notifications.send({
-                        message: text,
-                        status: ok ? 'success' : 'danger',
-                    });
-                }
-            };
-
-            // Modern async clipboard first (works on mobile HTTPS)
-            try {
-                await navigator.clipboard.writeText(input.value);
-                flash(doneText, true);
-                return;
-            } catch (e) { /* fall through to legacy */ }
-
-            // Legacy fallback for older browsers
-            try {
-                input.select();
-                input.setSelectionRange(0, 99999);
-                const ok = document.execCommand('copy');
-                flash(ok ? doneText : failText, !!ok);
-            } catch (err) {
-                flash(failText, false);
-            }
-
-            try { window.getSelection().removeAllRanges(); } catch (e) {}
-        }
-    </script>
 </div>

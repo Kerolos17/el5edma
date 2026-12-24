@@ -67,7 +67,7 @@
             <div class="flex items-center gap-3">
                 <div class="w-10 h-10 rounded-full overflow-hidden flex-shrink-0 ring-2 ring-white/20">
                     @if($user->profile_photo_url)
-                        <img src="{{ $user->profile_photo_url }}" alt="{{ $user->name }}" class="w-full h-full object-cover" loading="lazy" decoding="async" onerror="this.remove()">
+                        <img src="{{ $user->profile_photo_url }}" alt="{{ $user->name }}" class="w-full h-full object-cover" loading="lazy" decoding="async" x-data x-on:error="$el.remove()">
                     @else
                         <div class="w-full h-full flex items-center justify-center text-teal-800 font-bold servant-drawer__avatar">
                             {{ mb_substr($user->name, 0, 1) }}

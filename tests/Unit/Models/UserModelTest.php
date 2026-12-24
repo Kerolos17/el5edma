@@ -29,7 +29,7 @@ class UserModelTest extends TestCase
     public function test_generate_unique_personal_code(): void
     {
         $code = User::generateUniquePersonalCode();
-        $this->assertMatchesRegularExpression('/^\d{6}$/', $code);
+        $this->assertMatchesRegularExpression('/^[A-HJKMNP-Z2-9]{8}$/', $code);
     }
 
     public function test_generate_unique_personal_code_is_unique(): void

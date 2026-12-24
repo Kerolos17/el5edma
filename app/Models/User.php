@@ -277,18 +277,26 @@ class User extends Authenticatable implements FilamentUser, HasAvatar
 
     // ── Self-Registration Methods ──
 
+    /** أبجدية بلا حروف ملتبسة (I L O 0 1). */
+    public const PERSONAL_CODE_ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+
+    public const PERSONAL_CODE_LENGTH = 8;
+
     /**
-     * توليد كود خادم فريد رقمي (6 أرقام) — عشوائي بالكامل، بلا أي بيانات
-     * شخصية ولا ترتيب. يُخزَّن مشفّراً عبر الـ mutator مع blind-index hash
-     * للبحث، والفريدية تُتحقق عبر الـ hash.
+     * توليد كود خادم فريد (8 حروف وأرقام، نحو 850 مليار احتمال) — عشوائي
+     * بالكامل. يُخزَّن مشفّراً عبر الـ mutator مع blind-index hash للبحث.
      */
     public static function generateUniquePersonalCode(): string
     {
-        do {
-            $code = str_pad((string) random_int(0, 999999), 6, '0', STR_PAD_LEFT);
+        $last = strlen(self::PERSONAL_CODE_ALPHABET) - 1;
 
-            $exists = self::where('personal_code_hash', self::hashPersonalCode($code))->exists();
-        } while ($exists);
+        do {
+            $code = '';
+
+            for ($i = 0; $i < self::PERSONAL_CODE_LENGTH; $i++) {
+                $code .= self::PERSONAL_CODE_ALPHABET[random_int(0, $last)];
+            }
+        } while (self::where('personal_code_hash', self::hashPersonalCode($code))->exists());
 
         return $code;
     }

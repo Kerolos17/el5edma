@@ -8,7 +8,7 @@
     <title>{{ isset($title) ? $title . ' — ' : '' }}{{ config('app.name') }}</title>
 
     {{-- Theme FOUC guard: apply stored servant theme before first paint --}}
-    <script>
+    <script nonce="{{ request()->attributes->get('_csp_nonce', '') }}">
         try {
             if (localStorage.getItem('servant-theme') === 'dark') {
                 document.documentElement.setAttribute('data-theme', 'dark');

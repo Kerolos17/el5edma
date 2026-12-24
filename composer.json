@@ -99,6 +99,11 @@
         "platform": {
             "php": "8.3.36",
             "ext-sodium": "8.3.36"
+        },
+        "audit": {
+            "ignore": {
+                "GHSA-84qc-g7hh-cwgg": "openspout XLSX/ODS readers only; the app never reads uploaded spreadsheets. Fixed in 5.x, which filament/actions does not allow yet."
+            }
         }
     },
     "minimum-stability": "stable",

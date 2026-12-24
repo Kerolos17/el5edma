@@ -75,7 +75,7 @@
                     </div>
                 @endif
 
-                @if($user->personal_code)
+                @if($user->role === \App\Enums\UserRole::Servant && $user->personal_code)
                     <div class="flex items-center gap-3">
                         <div class="w-9 h-9 rounded-xl bg-gold-100 flex items-center justify-center flex-shrink-0">
                             <i class="ph ph-key text-gold-700"></i>
@@ -131,7 +131,7 @@
         </button>
     </div>
 
-    <script>
+    <script nonce="{{ request()->attributes->get('_csp_nonce', '') }}">
         // ضغط الصورة في المتصفح قبل رفعها: أقصى بعد 1600px بترميز JPEG 80% —
         // صورة كاميرا نموذجية تنزل من ~4MB إلى أقل من 300KB.
         (function () {

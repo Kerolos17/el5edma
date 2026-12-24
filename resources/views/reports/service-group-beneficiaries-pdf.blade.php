@@ -50,7 +50,7 @@
                 $b         = $item['beneficiary'];
                 $lastVisit = $item['last_visit'];
                 $daysSince = $lastVisit
-                    ? (int) now()->diffInDays(\Carbon\Carbon::parse($lastVisit))
+                    ? (int) abs(now()->diffInDays(\Carbon\Carbon::parse($lastVisit)))
                     : null;
                 $rowClass  = match(true) {
                     is_null($daysSince)  => 'warn',

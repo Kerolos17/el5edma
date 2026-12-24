@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Beneficiaries\Schemas;
 
+use App\Support\InitialsAvatar;
 use Filament\Infolists\Components\ImageEntry;
 use Filament\Infolists\Components\TextEntry;
 use Filament\Schemas\Components\Section;
@@ -28,7 +29,7 @@ class BeneficiaryInfolist
                                     ->imageSize(150)
                                     ->checkFileExistence(false)
                                     ->getStateUsing(fn ($record) => $record->photo_url
-                                        ?? 'https://ui-avatars.com/api/?name=' . urlencode($record->full_name) . '&background=2A9393&color=fff&size=150',
+                                        ?? InitialsAvatar::dataUri($record->full_name),
                                     )
                                     ->columnSpanFull(),
 

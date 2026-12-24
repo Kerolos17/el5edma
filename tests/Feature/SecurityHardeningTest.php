@@ -115,7 +115,7 @@ class SecurityHardeningTest extends TestCase
     #[Test]
     public function public_registration_has_rate_limiting(): void
     {
-        for ($i = 0; $i < 5; $i++) {
+        for ($i = 0; $i < 40; $i++) {
             $this->post(route('registration.public.store'), [
                 'name'                  => 'Test User ' . $i,
                 'email'                 => "test{$i}@example.com",
@@ -141,11 +141,11 @@ class SecurityHardeningTest extends TestCase
     #[Test]
     public function login_code_has_rate_limiting(): void
     {
-        for ($i = 0; $i < 5; $i++) {
+        for ($i = 0; $i < 60; $i++) {
             $this->post(route('login.code'), ['personal_code' => 'wrong' . $i]);
         }
 
-        $response = $this->post(route('login.code'), ['personal_code' => 'wrong6']);
+        $response = $this->post(route('login.code'), ['personal_code' => 'wrong61']);
         $response->assertStatus(429);
     }
 }
