@@ -10,6 +10,6 @@ class LoginResponse implements Responsable
 {
     public function toResponse($request): RedirectResponse|Redirector
     {
-        return redirect()->intended(route($request->user()->homeRoute()));
+        return redirect()->to($request->user()->postLoginUrl());
     }
 }

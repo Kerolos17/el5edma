@@ -3,7 +3,7 @@
     "short_name": "الافتقاد",
     "description": "نظام متكامل لإدارة خدمة الافتقاد والمخدومين",
     "id": "ministry-system-pwa",
-    "start_url": "/app/dashboard",
+    "start_url": "/",
     "scope": "/",
     "display": "standalone",
     "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],

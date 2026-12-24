@@ -1,5 +1,6 @@
 <?php
 
+use App\Enums\UserRole;
 use App\Http\Controllers\Auth\CodeLoginController;
 use App\Http\Controllers\Auth\GoogleAuthController;
 use App\Http\Controllers\Auth\PasswordResetController;
@@ -15,7 +16,9 @@ use App\Http\Controllers\UiPreviewController;
 use App\Livewire\WebApp\WaitingPage;
 use Illuminate\Support\Facades\Route;
 
-Route::redirect('/', '/app/dashboard');
+// The installed PWA starts here: servants go to their own dashboard, guests
+// fall through to /app/dashboard and its login redirect.
+Route::get('/', fn () => redirect(auth()->user()?->role === UserRole::Servant ? route('servant.dashboard') : '/app/dashboard'));
 
 Route::get('/_pwa/ping', fn () => response()->noContent());
 
