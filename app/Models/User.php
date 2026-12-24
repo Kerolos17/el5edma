@@ -264,6 +264,24 @@ class User extends Authenticatable implements FilamentUser, HasAvatar
             : 'app.dashboard';
     }
 
+    /**
+     * Where to send the user after signing in: the page they were heading to,
+     * except that a servant heading to the generic entry points ("/" or the
+     * app dashboard) gets the servant dashboard.
+     */
+    public function postLoginUrl(): string
+    {
+        $intended = session()->pull('url.intended');
+        $generic  = ['', 'app', 'app/dashboard'];
+
+        if (! $intended || ($this->role === UserRole::Servant
+            && in_array(trim((string) parse_url($intended, PHP_URL_PATH), '/'), $generic, true))) {
+            return route($this->homeRoute());
+        }
+
+        return $intended;
+    }
+
     public function hasPendingJoinRequest(): bool
     {
         if (! $this->exists) {

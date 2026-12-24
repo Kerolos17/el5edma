@@ -93,7 +93,7 @@ class PasswordResetController extends Controller
             auth()->login($user, remember: false);
             $request->session()->regenerate();
 
-            return redirect()->intended(route($user->homeRoute()))
+            return redirect()->to($user->postLoginUrl())
                 ->with('success', __('auth.reset.success'));
         }
 

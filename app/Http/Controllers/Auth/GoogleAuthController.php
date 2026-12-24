@@ -60,7 +60,7 @@ class GoogleAuthController extends Controller
 
                 App::setLocale($user->locale ?? 'ar');
 
-                return redirect()->intended(route($user->homeRoute()));
+                return redirect()->to($user->postLoginUrl());
             }
 
             return redirect()->route('filament.admin.auth.login')
