@@ -1,7 +1,7 @@
 <section class="app-page-stack">
     <x-slot:title>{{ $meta['title'] }}</x-slot:title>
     <div class="app-hero-panel">
-        <div><h2>{{ $meta['title'] }}</h2></div>
+        <div><h1>{{ $meta['title'] }}</h1></div>
         <div class="app-hero-actions">
             <a href="{{ route('app.dashboard') }}" wire:navigate class="app-primary-button"><i class="ph ph-squares-four" aria-hidden="true"></i> {{ __('web_app.actions.dashboard') }}</a>
             <a href="{{ route('app.beneficiaries') }}" wire:navigate class="app-secondary-button"><i class="ph ph-users-three" aria-hidden="true"></i> {{ __('web_app.actions.beneficiaries') }}</a>

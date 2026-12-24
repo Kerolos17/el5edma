@@ -117,13 +117,16 @@ class ReportController extends Controller
         $this->authorizeManagementReportsAccess();
         Gate::authorize('viewAny', Visit::class);
 
-        return Excel::download(
-            new VisitsExport(
-                Auth::user(),
-                (string) $request->query('q', ''),
-                (string) $request->query('filter', 'all'),
-            ),
-            'visits.xlsx',
-        );
+        @set_time_limit(300);
+
+        $path = tempnam(sys_get_temp_dir(), 'visits');
+
+        (new VisitsExport(
+            Auth::user(),
+            (string) $request->query('q', ''),
+            (string) $request->query('filter', 'all'),
+        ))->writeTo($path);
+
+        return response()->download($path, 'visits.xlsx')->deleteFileAfterSend();
     }
 }

@@ -5,7 +5,7 @@
     <div class="app-hero-panel">
         <div>
             <p class="app-section-label">{{ __('web_app.notifications.panel_title') }}</p>
-            <h2>{{ __('web_app.notifications.title') }}</h2>
+            <h1>{{ __('web_app.notifications.title') }}</h1>
         </div>
         <div class="app-hero-actions">
             <a href="{{ route('app.dashboard') }}" wire:navigate class="app-secondary-button">

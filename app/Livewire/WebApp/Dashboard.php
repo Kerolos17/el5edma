@@ -48,9 +48,8 @@ class Dashboard extends Component
                 [
                     'label' => __('web_app.dashboard.stats.visits_this_month'),
                     'value' => Visit::query()
-                        ->whereHas('beneficiary', fn (Builder $q) => $q->whereIn('id', (clone $scope)->select('id')))
-                        ->whereMonth('visit_date', now()->month)
-                        ->whereYear('visit_date', now()->year)
+                        ->tap(fn (Builder $q) => WebAppScope::limitToVisibleBeneficiaries($q, $user))
+                        ->whereBetween('visit_date', [now()->startOfMonth(), now()->endOfMonth()])
                         ->count(),
                     'icon' => 'ph-clipboard-text',
                     'tone' => 'emerald',
@@ -58,7 +57,7 @@ class Dashboard extends Component
                 [
                     'label' => __('web_app.dashboard.stats.scheduled_visits'),
                     'value' => ScheduledVisit::query()
-                        ->whereHas('beneficiary', fn (Builder $q) => $q->whereIn('id', (clone $scope)->select('id')))
+                        ->tap(fn (Builder $q) => WebAppScope::limitToVisibleBeneficiaries($q, $user))
                         ->where('scheduled_date', '>=', now()->toDateString())
                         ->where('status', '!=', 'completed')
                         ->count(),
@@ -67,7 +66,8 @@ class Dashboard extends Component
                 ],
                 [
                     'label' => __('web_app.dashboard.stats.critical_cases'),
-                    'value' => (clone $scope)->where('health_status', 'critical')->count(),
+                    // Same definition as /admin and the servant dashboard: open critical visits.
+                    'value' => WebAppScope::visits($user)->openCritical()->count(),
                     'icon'  => 'ph-warning-circle',
                     'tone'  => 'rose',
                 ],
@@ -79,11 +79,11 @@ class Dashboard extends Component
 
             return [
                 'openPrayerRequests' => PrayerRequest::query()
-                    ->whereHas('beneficiary', fn (Builder $q) => $q->whereIn('id', (clone $scope)->select('id')))
+                    ->tap(fn (Builder $q) => WebAppScope::limitToVisibleBeneficiaries($q, $user))
                     ->where('status', 'open')
                     ->count(),
                 'medicalFiles' => MedicalFile::query()
-                    ->whereHas('beneficiary', fn (Builder $q) => $q->whereIn('id', (clone $scope)->select('id')))
+                    ->tap(fn (Builder $q) => WebAppScope::limitToVisibleBeneficiaries($q, $user))
                     ->count(),
                 'users'         => $user->can('viewAny', User::class) ? WebAppScope::users($user)->count() : null,
                 'serviceGroups' => $user->can('viewAny', ServiceGroup::class) ? WebAppScope::serviceGroups($user)->count() : null,
@@ -110,7 +110,7 @@ class Dashboard extends Component
 
         $criticalCases = (clone $beneficiaryScope)
             ->with('serviceGroup')
-            ->where('health_status', 'critical')
+            ->whereHas('visits', fn (Builder $query) => $query->openCritical())
             ->limit(5)
             ->get();
 
@@ -121,7 +121,7 @@ class Dashboard extends Component
                 : "DATE_FORMAT(visit_date, '%Y-%m')";
 
             return Visit::query()
-                ->whereHas('beneficiary', fn (Builder $q) => $q->whereIn('id', WebAppScope::beneficiaries($user)->select('id')))
+                ->tap(fn (Builder $q) => WebAppScope::limitToVisibleBeneficiaries($q, $user))
                 ->where('visit_date', '>=', now()->subMonths(6)->startOfMonth())
                 ->select(DB::raw("{$monthExpr} as month"), DB::raw('count(*) as total'))
                 ->groupBy(DB::raw($monthExpr))

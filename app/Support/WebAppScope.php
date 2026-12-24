@@ -38,7 +38,7 @@ class WebAppScope
     {
         return Visit::query()
             ->with(['beneficiary.serviceGroup', 'createdBy'])
-            ->whereHas('beneficiary', fn (Builder $query) => $query->whereIn('id', self::beneficiaries($user)->select('id')));
+            ->tap(fn (Builder $query) => self::limitToVisibleBeneficiaries($query, $user));
     }
 
     public static function scheduledVisits(User $user): Builder
@@ -64,14 +64,14 @@ class WebAppScope
     {
         return PrayerRequest::query()
             ->with(['beneficiary.serviceGroup', 'createdBy'])
-            ->whereHas('beneficiary', fn (Builder $query) => $query->whereIn('id', self::beneficiaries($user)->select('id')));
+            ->tap(fn (Builder $query) => self::limitToVisibleBeneficiaries($query, $user));
     }
 
     public static function medicalFiles(User $user): Builder
     {
         return MedicalFile::query()
             ->with(['beneficiary.serviceGroup', 'uploadedBy'])
-            ->whereHas('beneficiary', fn (Builder $query) => $query->whereIn('id', self::beneficiaries($user)->select('id')));
+            ->tap(fn (Builder $query) => self::limitToVisibleBeneficiaries($query, $user));
     }
 
     public static function users(User $user): Builder
@@ -102,5 +102,22 @@ class WebAppScope
     public static function roleLabel(UserRole $role): string
     {
         return __("web_app.roles.{$role->value}");
+    }
+
+    /**
+     * Restrict rows carrying a beneficiary_id to what the user may see. A plain
+     * IN list, and nothing at all for the system admin: the correlated EXISTS
+     * it replaces made the visit pages slow on large histories.
+     */
+    public static function limitToVisibleBeneficiaries(Builder $query, User $user): Builder
+    {
+        if ($user->role === UserRole::SuperAdmin) {
+            return $query;
+        }
+
+        return $query->whereIn(
+            $query->qualifyColumn('beneficiary_id'),
+            self::beneficiaries($user)->select('beneficiaries.id'),
+        );
     }
 }

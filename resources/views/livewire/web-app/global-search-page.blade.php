@@ -3,7 +3,7 @@
 
     <div class="app-hero-panel">
         <div>
-            <h2>{{ __('web_app.shell.search_results_title') }}</h2>
+            <h1>{{ __('web_app.shell.search_results_title') }}</h1>
             @if ($term !== '')
                 <p class="app-muted">{{ __('web_app.shell.search_results_for', ['term' => $term]) }}</p>
             @endif

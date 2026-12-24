@@ -9,7 +9,7 @@
             </div>
             <div class="flex-1 min-w-0">
                 <div class="flex items-center gap-2 flex-wrap">
-                    <h2 class="text-xl sm:text-2xl font-bold">{{ $serviceGroup->name }}</h2>
+                    <h1 class="text-xl sm:text-2xl font-bold">{{ $serviceGroup->name }}</h1>
                     <span class="app-status-pill {{ $serviceGroup->is_active ? 'tone-emerald' : 'tone-rose' }}">{{ $serviceGroup->is_active ? __('web_app.states.active') : __('web_app.states.inactive') }}</span>
                 </div>
                 <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">

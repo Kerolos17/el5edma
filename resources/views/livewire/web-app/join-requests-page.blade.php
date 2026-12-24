@@ -3,7 +3,7 @@
 
     <div class="app-hero-panel">
         <div>
-            <h2>{{ __('join_requests.title') }}</h2>
+            <h1>{{ __('join_requests.title') }}</h1>
         </div>
     </div>
 
