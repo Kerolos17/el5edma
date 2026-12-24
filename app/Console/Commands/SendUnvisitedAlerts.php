@@ -29,10 +29,8 @@ class SendUnvisitedAlerts extends Command
             Beneficiary::query()
                 ->where('status', 'active')
                 ->withMax('visits', 'visit_date')
-                ->where(function ($q) use ($cutoff): void {
-                    $q->whereNull('visits_max_visit_date')
-                        ->orWhere('visits_max_visit_date', '<', $cutoff->toDateTimeString());
-                })
+                // Not the withMax alias: MySQL cannot filter on it in WHERE.
+                ->whereDoesntHave('visits', fn ($q) => $q->where('visit_date', '>=', $cutoff))
                 ->with([
                     'serviceGroup.leader:id,fcm_token,locale',
                     'serviceGroup.leader.pushDevices:id,user_id,token',
@@ -45,7 +43,7 @@ class SendUnvisitedAlerts extends Command
 
                     foreach ($chunk as $beneficiary) {
                         $lastVisit = $beneficiary->visits_max_visit_date;
-                        $days      = $lastVisit ? (int) now()->diffInDays($lastVisit) : null;
+                        $days      = $lastVisit ? (int) abs(now()->diffInDays($lastVisit)) : null;
 
                         $recipients = collect([
                             $beneficiary->serviceGroup?->leader,

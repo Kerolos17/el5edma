@@ -24,7 +24,7 @@ Route::get('/_pwa/ping', fn () => response()->noContent());
 // stale Vite bundle with empty push configuration. Server credentials are
 // never included in this response.
 Route::get('/firebase-config', FirebaseWebConfigController::class)
-    ->middleware('throttle:60,1')
+    ->middleware('throttle:600,1,firebase-config')
     ->name('firebase.config');
 
 // Public privacy policy (linked from the registration consent checkbox).
@@ -34,15 +34,15 @@ Route::view('/privacy', 'registration.privacy')->name('privacy.show');
 // CSRF is waived for this path in bootstrap/app.php — the shared token in
 // X-Maintenance-Token is the only gate.
 Route::post('/maintenance/ping', MaintenancePingController::class)
-    ->middleware('throttle:4,1');
+    ->middleware('throttle:4,1,maintenance');
 
 Route::get('/private-files/{path}', [FileAccessController::class, 'show'])
     ->name('private.file')
-    ->middleware('auth', 'throttle:60,1');
+    ->middleware('auth', 'throttle:120,1,private-files');
 
 Route::get('/beneficiary-photos/{beneficiary}', [FileAccessController::class, 'showPhoto'])
     ->name('beneficiary-photos.show')
-    ->middleware('auth', 'throttle:60,1');
+    ->middleware('auth', 'throttle:600,1,photos');
 
 Route::post('/language/{locale}', [LocaleController::class, 'switch'])
     ->name('language.switch');
@@ -52,7 +52,7 @@ Route::post('/language-guest/{locale}', [LocaleController::class, 'switchGuest']
 
 Route::post('/login-code', [CodeLoginController::class, 'login'])
     ->name('login.code')
-    ->middleware('throttle:5,1');
+    ->middleware('throttle:60,1,code-login');
 
 // Self-service password reset (guest only, throttled).
 Route::middleware('guest')->group(function () {
@@ -60,12 +60,12 @@ Route::middleware('guest')->group(function () {
         ->name('password.request');
     Route::post('/forgot-password', [PasswordResetController::class, 'sendResetLink'])
         ->name('password.email')
-        ->middleware('throttle:5,1');
+        ->middleware('throttle:10,1,password-email');
     Route::get('/reset-password/{token}', [PasswordResetController::class, 'resetForm'])
         ->name('password.reset');
     Route::post('/reset-password', [PasswordResetController::class, 'reset'])
         ->name('password.update')
-        ->middleware('throttle:5,1');
+        ->middleware('throttle:10,1,password-reset');
 });
 
 // Google OAuth: sign-in + the shared join-request path for new visitors.
@@ -79,7 +79,7 @@ Route::get('/register/google/{token}', [GoogleAuthController::class, 'showComple
     ->name('registration.google.form');
 Route::post('/register/google/{token}', [GoogleAuthController::class, 'completeRegistration'])
     ->name('registration.google.complete')
-    ->middleware('throttle:5,60');
+    ->middleware('throttle:40,60,register');
 
 Route::middleware(['web', 'auth'])->post('/logout', function () {
     auth()->guard('web')->logout();
@@ -94,7 +94,7 @@ Route::middleware(['web', 'auth'])->post('/logout', function () {
 Route::middleware(['web', 'auth'])->get('/registration/status', WaitingPage::class)
     ->name('registration.status');
 
-Route::middleware(['web', 'auth'])->prefix('reports')->name('reports.')->group(function () {
+Route::middleware(['web', 'auth', 'throttle:10,1,reports'])->prefix('reports')->name('reports.')->group(function () {
     Route::get('/beneficiaries-pdf', [ReportController::class, 'beneficiariesPdf'])
         ->name('beneficiaries.pdf');
     Route::get('/visits-pdf', [ReportController::class, 'visitsPdf'])
@@ -116,19 +116,19 @@ Route::middleware(['web', 'auth'])->prefix('reports')->name('reports.')->group(f
 Route::middleware(['web', 'auth'])->group(function () {
     Route::get('/medical-files/{medicalFile}/download', [MedicalFileController::class, 'download'])
         ->name('medical-files.download')
-        ->middleware('throttle:60,1');
+        ->middleware('throttle:60,1,medical-files');
 
     Route::post('/fcm-token', [FcmTokenController::class, 'store'])
         ->name('fcm-token.store')
-        ->middleware('throttle:30,1');
+        ->middleware('throttle:30,1,fcm-store');
 
     Route::get('/fcm-token/status', [FcmTokenController::class, 'status'])
         ->name('fcm-token.status')
-        ->middleware('throttle:30,1');
+        ->middleware('throttle:30,1,fcm-status');
 
     Route::delete('/fcm-token', [FcmTokenController::class, 'destroy'])
         ->name('fcm-token.destroy')
-        ->middleware('throttle:30,1');
+        ->middleware('throttle:30,1,fcm-destroy');
 });
 
 Route::middleware(['web', 'auth'])->get('/ui-preview/servant', [UiPreviewController::class, 'servant'])
@@ -141,12 +141,12 @@ Route::get('/register/{token}', [RegistrationController::class, 'show'])
     ->name('registration.show');
 Route::post('/register/{token}', [RegistrationController::class, 'store'])
     ->name('registration.store')
-    ->middleware('throttle:5,60');
+    ->middleware('throttle:40,60,register');
 Route::get('/register', [RegistrationController::class, 'showPublic'])
     ->name('registration.public');
 Route::post('/register', [RegistrationController::class, 'storePublic'])
     ->name('registration.public.store')
-    ->middleware('throttle:5,60');
+    ->middleware('throttle:40,60,register');
 
 require __DIR__ . '/servant.php';
 require __DIR__ . '/app.php';

@@ -135,7 +135,7 @@ class UsersTable
                         ->label(__('users.generate_code'))
                         ->icon('heroicon-o-key')
                         ->color('warning')
-                        ->visible(fn () => Auth::user()?->role === UserRole::SuperAdmin)
+                        ->visible(fn (User $record) => Auth::user()?->role === UserRole::SuperAdmin && $record->role === UserRole::Servant)
                         ->requiresConfirmation()
                         ->modalDescription(__('users.rotate_code_confirm'))
                         ->action(function (User $record) {

@@ -49,7 +49,7 @@ class RegistrationController extends Controller
      * معالجة طلب التسجيل
      * Route: POST /register/{token}
      * Requirements: 3.1-3.7, 4.1-4.7, 6.1-6.2
-     * Middleware: throttle:5,60 (rate limiting)
+     * Middleware: throttle:40,60 (rate limiting)
      */
     public function store(Request $request, string $token): RedirectResponse
     {
@@ -144,7 +144,7 @@ class RegistrationController extends Controller
     /**
      * معالجة طلب التسجيل العام (بدون token)
      * Route: POST /register
-     * Middleware: throttle:5,60 (rate limiting)
+     * Middleware: throttle:40,60 (rate limiting)
      */
     public function storePublic(Request $request): RedirectResponse
     {

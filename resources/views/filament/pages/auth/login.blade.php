@@ -110,17 +110,17 @@
                 <form wire:submit="loginWithCode">
                     <div class="space-y-4">
 
-                        {{-- كود الخادم — بديل كامل للدخول بالبريد (أرقام فقط) --}}
+                        {{-- كود الخادم — بديل كامل للدخول بالبريد (8 حروف وأرقام) --}}
                         <div>
                             <label class="input-label mb-3" for="personal-code">
                                 {{ __('auth.enter_code') }}
                             </label>
 
                             <input id="personal-code" type="text" wire:model="personalCode" dir="ltr"
-                                autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]*"
-                                maxlength="6" required
+                                autocomplete="one-time-code" autocapitalize="characters" spellcheck="false"
+                                maxlength="12" required
                                 class="code-input-digits fi-input"
-                                placeholder="••••••" />
+                                placeholder="••••••••" />
 
                             <p class="text-xs text-gray-500 text-center mt-2">
                                 {{ __('auth.code_hint') }}

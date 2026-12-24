@@ -21,7 +21,7 @@
             </a>
         @endforeach
 
-        <button type="button" onclick="window.dispatchEvent(new CustomEvent('open-drawer'))"
+        <button type="button" x-data x-on:click="$dispatch('open-drawer')"
                class="relative flex flex-col items-center justify-center gap-0.5 min-w-0 min-h-[44px] flex-1 h-full transition-colors duration-200 text-gray-500 hover:text-gray-700"
                aria-label="{{ __('web_app.actions.more') }}" aria-haspopup="dialog">
             <i aria-hidden="true" class="ph ph-dots-three-circle text-[22px]"></i>

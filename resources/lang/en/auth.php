@@ -15,7 +15,7 @@ return [
     'by_code'             => 'Code',
     'welcome_back'        => 'Welcome Back',
     'system_name'         => 'Anba Samuel Ministry',
-    'code_hint'           => 'Request your code from the admin',
+    'code_hint'           => 'Servants only. Admins and leaders sign in by email. Ask the admin for your code',
     'verse'               => 'Serve one another as good stewards of God\'s grace',
     'signing_in'          => 'Signing in...',
     'enter_code'          => 'Enter Personal Code',

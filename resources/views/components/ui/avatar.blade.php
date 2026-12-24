@@ -33,7 +33,7 @@
 <div {{ $attributes->class([$s['outer'], $r, 'overflow-hidden flex-shrink-0']) }}>
     @if($src)
         <img src="{{ $src }}" alt="{{ $name }}" class="w-full h-full object-cover" loading="lazy" decoding="async" width="96" height="96"
-             onerror="this.classList.add('hidden'); this.nextElementSibling.classList.add('avatar__fallback--show');">
+             x-data x-on:error="$el.classList.add('hidden'); $el.nextElementSibling.classList.add('avatar__fallback--show')">
         <div class="avatar__fallback {{ $g }} {{ $s['text'] }} text-teal-800">
             {{ $initial }}
         </div>

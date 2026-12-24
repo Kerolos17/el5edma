@@ -125,3 +125,8 @@ jobs:
 
       - name: Run fresh MySQL migrations
         run: php artisan migrate:fresh --force
+
+      # SQLite accepts queries MySQL rejects (a withMax alias in WHERE broke the
+      # weekly unvisited alert in production), so run the scheduled commands here.
+      - name: Test scheduled commands on MySQL
+        run: php artisan test tests/Feature/Commands

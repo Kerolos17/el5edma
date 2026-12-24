@@ -8,6 +8,7 @@ use App\Http\Middleware\RedirectNonAdmin;
 use App\Http\Middleware\SecurityHeaders;
 use App\Http\Middleware\SetLocale;
 use App\Http\Responses\LoginResponse;
+use App\Support\InitialsAvatar;
 use Filament\Enums\ThemeMode;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\DisableBladeIconComponents;
@@ -39,6 +40,7 @@ class AdminPanelProvider extends PanelProvider
             ->id('admin')
             ->path('admin')
             ->login(Login::class)
+            ->defaultAvatarProvider(InitialsAvatar::class)
             // NOTE: Cairo + JetBrains Mono load once via theme.css @import; do NOT
             // re-add ->font() here (it would double-fetch the same Google Fonts CSS).
             ->brandName(fn () => __('auth.system_name'))

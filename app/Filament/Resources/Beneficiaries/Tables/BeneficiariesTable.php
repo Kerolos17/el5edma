@@ -4,6 +4,7 @@ namespace App\Filament\Resources\Beneficiaries\Tables;
 
 use App\Enums\UserRole;
 use App\Services\CacheService;
+use App\Support\InitialsAvatar;
 use Filament\Actions\Action;
 use Filament\Actions\ActionGroup;
 use Filament\Actions\BulkActionGroup;
@@ -34,7 +35,7 @@ class BeneficiariesTable
                     ->circular()
                     ->imageSize(40)
                     ->getStateUsing(fn ($record) => $record->photo_url)
-                    ->defaultImageUrl(fn ($record) => 'https://ui-avatars.com/api/?name=' . urlencode($record->full_name) . '&background=2A9393&color=fff',
+                    ->defaultImageUrl(fn ($record) => InitialsAvatar::dataUri($record->full_name),
                     ),
 
                 TextColumn::make('full_name')
@@ -91,7 +92,7 @@ class BeneficiariesTable
                         if (! $state) {
                             return __('beneficiaries.never_visited');
                         }
-                        $days = (int) now()->diffInDays(Carbon::parse($state));
+                        $days = (int) abs(now()->diffInDays(Carbon::parse($state)));
 
                         return __('beneficiaries.days_without_visit', ['days' => $days]);
                     })
@@ -102,7 +103,7 @@ class BeneficiariesTable
                             return 'danger';
                         }
 
-                        $days = (int) now()->diffInDays(Carbon::parse($last));
+                        $days = (int) abs(now()->diffInDays(Carbon::parse($last)));
 
                         return match (true) {
                             $days > 30 => 'danger',

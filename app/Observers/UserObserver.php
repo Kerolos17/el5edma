@@ -19,12 +19,7 @@ class UserObserver
     public function creating(User $user): void
     {
         if (empty($user->personal_code)) {
-            do {
-                $code = (string) random_int(100000, 999999);
-                // نتحقق من التكرار بالـ hash (blind index)
-            } while (User::where('personal_code_hash', User::hashPersonalCode($code))->exists());
-
-            $user->personal_code = $code; // الـ mutator هيشفره ويولد الـ hash تلقائياً
+            $user->personal_code = User::generateUniquePersonalCode(); // الـ mutator يشفره ويولد الـ hash
         }
     }
 

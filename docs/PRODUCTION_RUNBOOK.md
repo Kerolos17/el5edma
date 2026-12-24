@@ -98,6 +98,16 @@ Within five minutes:
 7. Verify push notification delivery on one Android device and one desktop browser.
 8. Check application logs for new errors, failed jobs, and repeated 4xx/5xx responses.
 
+## Sign-in policy
+
+- Servants sign in with an 8-character personal code (or email / Google).
+- System admins and leaders sign in with **email and password** only; a code is
+  refused for them. Before releasing this, confirm each of them knows their
+  password or that SMTP works for password reset.
+- Old 4-6 digit servant codes keep working until replaced. After handing out
+  time is agreed, run `php artisan codes:rotate`, then give each servant the new
+  code from the users page in `/admin`. The command never prints codes.
+
 ## Rollback
 
 If code fails but migrations are backward-compatible, point the release symlink

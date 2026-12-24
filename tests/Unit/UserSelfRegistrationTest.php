@@ -19,7 +19,7 @@ class UserSelfRegistrationTest extends TestCase
         $code = User::generateUniquePersonalCode();
 
         $this->assertIsString($code);
-        $this->assertMatchesRegularExpression('/^\d{6}$/', $code);
+        $this->assertMatchesRegularExpression('/^[A-HJKMNP-Z2-9]{8}$/', $code);
     }
 
     #[Test]
@@ -75,7 +75,7 @@ class UserSelfRegistrationTest extends TestCase
         $this->assertEquals($serviceGroup->id, $user->service_group_id);
         $this->assertEquals(app()->getLocale(), $user->locale);
         $this->assertFalse($user->is_active);
-        $this->assertMatchesRegularExpression('/^\d{6}$/', $user->personal_code);
+        $this->assertMatchesRegularExpression('/^[A-HJKMNP-Z2-9]{8}$/', $user->personal_code);
     }
 
     #[Test]

@@ -63,14 +63,14 @@ class CodeLoginControllerTest extends TestCase
         $this->assertNotSame($sessionIdBeforeLogin, session()->getId());
     }
 
-    public function test_new_numeric_code_is_six_digits_and_logs_in(): void
+    public function test_new_code_is_eight_unambiguous_characters_and_logs_in(): void
     {
         $user = User::factory()->create([
             'personal_code' => User::generateUniquePersonalCode(),
             'is_active'     => true,
         ]);
 
-        $this->assertMatchesRegularExpression('/^\d{6}$/', $user->personal_code);
+        $this->assertMatchesRegularExpression('/^[A-HJKMNP-Z2-9]{8}$/', $user->personal_code);
 
         $this->post(route('login.code'), ['code' => $user->personal_code])
             ->assertRedirect('/servant/dashboard');

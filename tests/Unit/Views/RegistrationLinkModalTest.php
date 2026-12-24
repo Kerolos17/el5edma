@@ -37,7 +37,7 @@ class RegistrationLinkModalTest extends TestCase
             compact('url', 'registeredCount'),
         );
 
-        $view->assertSee('copyRegistrationLink', false);
+        $view->assertSee('x-on:click="copy()"', false);
         $view->assertSee('registration-url-', false);
         $view->assertSee('navigator.clipboard', false);
     }

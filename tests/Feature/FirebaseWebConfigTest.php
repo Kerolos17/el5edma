@@ -29,7 +29,7 @@ class FirebaseWebConfigTest extends TestCase
 
     public function test_it_is_rate_limited(): void
     {
-        foreach (range(1, 60) as $attempt) {
+        foreach (range(1, 600) as $attempt) {
             $this->getJson('/firebase-config')->assertOk();
         }
 

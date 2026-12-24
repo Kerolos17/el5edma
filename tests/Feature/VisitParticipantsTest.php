@@ -81,11 +81,11 @@ class VisitParticipantsTest extends TestCase
             'is_active'        => true,
             'service_group_id' => $group->id,
         ]);
-        Beneficiary::factory()->create(['service_group_id' => $group->id]);
+        $beneficiary = Beneficiary::factory()->create(['service_group_id' => $group->id]);
 
         $response = $this->actingAs($creator)
             ->postJson('/servant/visits/sync', [
-                'beneficiary_id'    => 1,
+                'beneficiary_id'    => $beneficiary->id,
                 'visitType'         => 'home_visit',
                 'beneficiaryStatus' => 'good',
                 'clientUuid'        => 'offline-participants-1',
@@ -112,11 +112,11 @@ class VisitParticipantsTest extends TestCase
             'is_active'        => true,
             'service_group_id' => $otherGroup->id,
         ]);
-        Beneficiary::factory()->create(['service_group_id' => $group->id]);
+        $beneficiary = Beneficiary::factory()->create(['service_group_id' => $group->id]);
 
         $this->actingAs($creator)
             ->postJson('/servant/visits/sync', [
-                'beneficiary_id'    => 1,
+                'beneficiary_id'    => $beneficiary->id,
                 'visitType'         => 'home_visit',
                 'beneficiaryStatus' => 'good',
                 'clientUuid'        => 'offline-participants-2',
