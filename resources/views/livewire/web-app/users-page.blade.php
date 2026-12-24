@@ -2,7 +2,7 @@
     <x-slot:title>{{ $meta['title'] }}</x-slot:title>
     <div class="app-hero-panel">
         <div>
-            <h2>{{ $meta['title'] }}</h2>
+            <h1>{{ $meta['title'] }}</h1>
         </div>
         <div class="app-hero-actions">
             @can('create', App\Models\User::class)

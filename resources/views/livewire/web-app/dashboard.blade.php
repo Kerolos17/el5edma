@@ -5,7 +5,7 @@
     <div class="app-hero-panel" data-role="{{ auth()->user()->role }}">
         <div>
             <p class="app-hero-kicker">{{ $roleLabel }} · {{ now()->isoFormat('dddd, D MMMM') }}</p>
-            <h2>{{ __('web_app.dashboard.greeting', ['name' => auth()->user()->name]) }}</h2>
+            <h1>{{ __('web_app.dashboard.greeting', ['name' => auth()->user()->name]) }}</h1>
             <p class="app-hero-description">{{ __('web_app.dashboard.hero_title') }}</p>
         </div>
         <div class="app-hero-actions">
@@ -88,7 +88,7 @@
                             <p class="app-section-label">{{ __('web_app.dashboard.stats.critical_cases') }}</p>
                             <h3>{{ __('web_app.dashboard.critical_cases') }}</h3>
                         </div>
-                        <a href="{{ route('app.beneficiaries', ['filter' => 'critical']) }}" wire:navigate>{{ __('web_app.actions.view_all') }}</a>
+                        <a href="{{ route('app.visits', ['filter' => 'critical']) }}" wire:navigate>{{ __('web_app.actions.view_all') }}</a>
                     </div>
 
                     <div class="app-table-wrap">

@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -28,6 +29,12 @@ class Visit extends Model
             'needs_family_leader'  => 'boolean',
             'needs_service_leader' => 'boolean',
         ];
+    }
+
+    /** "Critical case" everywhere: flagged visit nobody has resolved yet. */
+    public function scopeOpenCritical(Builder $query): Builder
+    {
+        return $query->where('is_critical', true)->whereNull('critical_resolved_at');
     }
 
     public function beneficiary(): BelongsTo

@@ -562,6 +562,7 @@
     }
   }
 
+  .app-page-actions h1,
   .app-page-actions h2 {
     margin: 0.15rem 0 0;
     font-size: 1.1rem;
@@ -570,6 +571,7 @@
   }
 
   @media (min-width: 1024px) {
+    .app-page-actions h1,
     .app-page-actions h2 {
       font-size: 1.35rem;
     }
@@ -620,7 +622,9 @@
     }
   }
 
+  .app-hero-panel h1,
   .app-hero-panel h2,
+  .app-placeholder-panel h1,
   .app-placeholder-panel h2 {
     margin: 0.35rem 0 0;
     font-size: 1.35rem;
@@ -629,14 +633,18 @@
   }
 
   @media (min-width: 640px) {
+    .app-hero-panel h1,
     .app-hero-panel h2,
+    .app-placeholder-panel h1,
     .app-placeholder-panel h2 {
       font-size: 1.5rem;
     }
   }
 
   @media (min-width: 1024px) {
+    .app-hero-panel h1,
     .app-hero-panel h2,
+    .app-placeholder-panel h1,
     .app-placeholder-panel h2 {
       font-size: 1.8rem;
     }
@@ -1419,6 +1427,13 @@
     color: var(--clr-stone-grey);
     font-size: 0.87rem;
     line-height: 1.75;
+  }
+
+  /* "view all" links: a finger-sized target without changing the header. */
+  .app-panel-header > a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--btn-min-height);
   }
 
   .app-link-inline {

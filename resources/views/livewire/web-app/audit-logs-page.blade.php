@@ -1,6 +1,8 @@
 <section class="app-page-stack">
     <x-slot:title>{{ __('audit_logs.title') }}</x-slot:title>
 
+    <h1 class="sr-only">{{ __('audit_logs.title') }}</h1>
+
     <div class="app-page-actions">
         <a href="{{ route('app.dashboard') }}" wire:navigate class="app-secondary-button">
             <i class="ph ph-squares-four" aria-hidden="true"></i>

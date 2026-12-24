@@ -1,7 +1,7 @@
 <section class="app-page-stack">
     <x-slot:title>{{ $meta['title'] }}</x-slot:title>
     <div class="app-hero-panel">
-        <div><h2>{{ $meta['title'] }}</h2></div>
+        <div><h1>{{ $meta['title'] }}</h1></div>
         <div class="app-hero-actions">
             <button wire:click="openPrayerForm" class="app-primary-button"><i class="ph ph-plus" aria-hidden="true"></i> {{ __('web_app.actions.add_prayer_request') }}</button>
             <a href="{{ route('app.medical-files') }}" wire:navigate class="app-secondary-button"><i class="ph ph-file-lock" aria-hidden="true"></i> {{ __('web_app.actions.medical_files') }}</a>

@@ -92,4 +92,32 @@ class FilteredExportTest extends TestCase
         $this->assertSame(1, $results->count());
         $this->assertSame('مطابق خاص', $results->first()->full_name);
     }
+
+    public function test_visits_export_writes_every_visit_newest_first_and_no_formulas(): void
+    {
+        $admin       = User::factory()->create(['role' => 'super_admin']);
+        $beneficiary = Beneficiary::factory()->create();
+        $same        = now()->subDay()->startOfSecond();
+
+        // Two chunks, with a shared timestamp across the chunk boundary.
+        Visit::factory()->count(1001)->create([
+            'beneficiary_id' => $beneficiary->id, 'created_by' => $admin->id, 'visit_date' => $same, 'feedback' => 'x',
+        ]);
+        Visit::factory()->create([
+            'beneficiary_id' => $beneficiary->id, 'created_by' => $admin->id, 'visit_date' => now(), 'feedback' => '=1+1',
+        ]);
+
+        $path = tempnam(sys_get_temp_dir(), 't');
+        (new VisitsExport($admin))->writeTo($path);
+
+        $zip = new \ZipArchive;
+        $zip->open($path);
+        $sheet = $zip->getFromName('xl/worksheets/sheet1.xml');
+        $zip->close();
+        unlink($path);
+
+        $this->assertSame(1003, substr_count($sheet, '<row '));
+        $this->assertStringNotContainsString('<f>', $sheet);
+        $this->assertLessThan(strpos($sheet, '>x<'), strpos($sheet, '=1+1'));
+    }
 }

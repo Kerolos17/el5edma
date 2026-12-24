@@ -13,7 +13,7 @@
             </div>
             <div class="flex-1 min-w-0">
                 <div class="flex items-center gap-2 flex-wrap">
-                    <h2 class="text-xl sm:text-2xl font-bold">{{ $beneficiary->full_name }}</h2>
+                    <h1 class="text-xl sm:text-2xl font-bold">{{ $beneficiary->full_name }}</h1>
                     <span class="app-muted-badge">{{ $beneficiary->code ?: __('web_app.fallback.no_code') }}</span>
                     <span class="app-muted-badge app-badge-{{ $beneficiary->status ?? 'active' }}">
                         {{ $beneficiary->status ? __("beneficiaries.{$beneficiary->status}") : __('beneficiaries.active') }}

@@ -3,7 +3,7 @@
 
     <div class="app-hero-panel">
         <div>
-            <h2>{{ $meta['title'] }}</h2>
+            <h1>{{ $meta['title'] }}</h1>
         </div>
         <div class="app-hero-actions">
             <a href="{{ route('reports.beneficiaries.excel', array_filter(['q' => $search, 'filter' => $filter], fn ($v) => $v !== '' && $v !== 'all')) }}"
@@ -169,7 +169,7 @@
                             </div>
                         </a>
                         <div class="min-w-0">
-                            <a href="{{ route('app.beneficiary-profile', $record->id) }}" wire:navigate class="font-bold text-decoration-none">
+                            <a href="{{ route('app.beneficiary-profile', $record->id) }}" wire:navigate class="font-bold text-decoration-none inline-flex min-h-11 items-center">
                                 <strong>{{ $record->full_name }}</strong>
                             </a>
                             <p class="truncate">{{ $record->serviceGroup?->name ?? __('web_app.fallback.unassigned_feminine') }}</p>

@@ -3,7 +3,7 @@
 
     <div class="app-hero-panel">
         <div>
-            <h2>{{ $meta['title'] }}</h2>
+            <h1>{{ $meta['title'] }}</h1>
         </div>
         <div class="app-hero-actions">
             <a href="{{ route('reports.visits.excel', array_filter(['q' => $search, 'filter' => $filter], fn ($v) => $v !== '' && $v !== 'all')) }}"

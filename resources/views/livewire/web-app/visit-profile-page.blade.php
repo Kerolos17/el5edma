@@ -9,7 +9,7 @@
             </div>
             <div class="flex-1 min-w-0">
                 <div class="flex items-center gap-2 flex-wrap">
-                    <h2 class="text-xl sm:text-2xl font-bold">{{ $visit->beneficiary?->full_name ?? __('web_app.fallback.no_name') }}</h2>
+                    <h1 class="text-xl sm:text-2xl font-bold">{{ $visit->beneficiary?->full_name ?? __('web_app.fallback.no_name') }}</h1>
                     @if ($visit->is_critical)
                         <span class="app-status-pill tone-rose">{{ __('web_app.states.critical') }}</span>
                     @elseif ($visit->needs_family_leader || $visit->needs_service_leader)

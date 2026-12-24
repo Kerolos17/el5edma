@@ -17,6 +17,7 @@
         "laravel/tinker": "^2.10.1",
         "maatwebsite/excel": "^3.1",
         "mpdf/mpdf": "^8.3",
+        "openspout/openspout": "^4.23",
         "predis/predis": "^3.4",
         "pusher/pusher-php-server": "^7.3",
         "spatie/laravel-permission": "^7.2"
