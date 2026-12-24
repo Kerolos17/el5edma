@@ -62,7 +62,7 @@ Deploy an immutable release directory or a clean checkout. After backups are
 verified:
 
 ```bash
-MINISTRY_BACKUP_CONFIRMED=yes ./deploy.sh
+MINISTRY_BACKUP_CONFIRMED=yes bash deploy.sh
 ```
 
 The script refuses deployment unless `.env` contains exactly
