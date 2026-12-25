@@ -317,6 +317,16 @@ self.addEventListener("activate", (event) => {
 self.addEventListener("fetch", (event) => {
     const { request } = event;
 
+    // Signing out removes the offline field list from the device.
+    if (request.method === "POST" && new URL(request.url).pathname.endsWith("/logout")) {
+        event.waitUntil(
+            caches
+                .open(CACHE_NAME)
+                .then((cache) => cache.delete("/servant/beneficiaries/offline-cache")),
+        );
+        return;
+    }
+
     // Only handle GET
     if (request.method !== "GET") return;
 

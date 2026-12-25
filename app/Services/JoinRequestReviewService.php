@@ -251,7 +251,11 @@ class JoinRequestReviewService
     {
         $joinRequest = $member->joinRequest()->first();
 
-        if (! $joinRequest || ! $reviewer->can('suspend', $joinRequest)) {
+        // Nobody suspends themselves or a member whose current role they could not grant.
+        if (! $joinRequest
+            || ! $reviewer->can('suspend', $joinRequest)
+            || $member->is($reviewer)
+            || ! in_array($member->role->value, app(JoinRequestPolicy::class)->assignableRoles($reviewer), true)) {
             throw ValidationException::withMessages(['review' => __('join_requests.errors.not_allowed')]);
         }
     }

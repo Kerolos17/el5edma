@@ -139,6 +139,7 @@ class ProfilePage extends Component
         }
 
         $user->update(['password' => Hash::make($this->newPassword)]);
+        $user->endOtherSessions(session()->getId());
 
         $this->reset('currentPassword', 'newPassword', 'newPasswordConfirmation');
 

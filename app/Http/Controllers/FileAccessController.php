@@ -71,7 +71,10 @@ class FileAccessController extends Controller
         $file = Storage::disk('private')->get($normalizedPath);
         $type = Storage::disk('private')->mimeType($normalizedPath);
 
-        return Response::make($file, 200)->header('Content-Type', $type);
+        // Medical documents must not stay in a browser cache.
+        return Response::make($file, 200)
+            ->header('Content-Type', $type)
+            ->header('Cache-Control', 'private, no-store');
     }
 
     /**

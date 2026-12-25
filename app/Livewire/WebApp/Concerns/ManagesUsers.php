@@ -137,6 +137,10 @@ trait ManagesUsers
 
         if ($record) {
             $record->update($payload);
+
+            if (isset($payload['password']) && $record->id !== $actor->id) {
+                $record->endOtherSessions();
+            }
             $message = __('web_app.toasts.user_updated');
         } else {
             User::create($payload);

@@ -5,10 +5,13 @@ namespace App\Exports;
 use App\Models\User;
 use App\Support\WebAppScope;
 use Maatwebsite\Excel\Concerns\FromQuery;
+use Maatwebsite\Excel\Concerns\WithCustomValueBinder;
 use Maatwebsite\Excel\Concerns\WithHeadings;
 use Maatwebsite\Excel\Concerns\WithMapping;
+use PhpOffice\PhpSpreadsheet\Cell\StringValueBinder;
 
-class BeneficiariesExport implements FromQuery, WithHeadings, WithMapping
+// StringValueBinder: a name such as "=HYPERLINK(...)" must stay text, not a formula.
+class BeneficiariesExport extends StringValueBinder implements FromQuery, WithCustomValueBinder, WithHeadings, WithMapping
 {
     /**
      * $search/$filter mirror the BeneficiariesPage filters (mine / recent /
