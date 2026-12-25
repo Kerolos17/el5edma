@@ -84,7 +84,13 @@ trait ManagesServiceGroups
             ? $actor->id
             : ($data['serviceGroupServiceLeaderId'] ? (int) $data['serviceGroupServiceLeaderId'] : null);
 
-        $this->ensureServiceGroupLeadersAllowed($actor, $record, $leaderId, $serviceLeaderId);
+        // A family leader edits their group's name and description only: who
+        // leads it and whether it is active are decisions from above.
+        $restricted = $actor->role === UserRole::FamilyLeader && $record !== null;
+
+        if (! $restricted) {
+            $this->ensureServiceGroupLeadersAllowed($actor, $record, $leaderId, $serviceLeaderId);
+        }
 
         $payload = [
             'name'              => $data['serviceGroupName'],
@@ -93,6 +99,10 @@ trait ManagesServiceGroups
             'service_leader_id' => $serviceLeaderId,
             'is_active'         => (bool) $data['serviceGroupIsActive'],
         ];
+
+        if ($restricted) {
+            unset($payload['leader_id'], $payload['service_leader_id'], $payload['is_active']);
+        }
 
         if ($record) {
             $record->update($payload);
@@ -113,7 +123,7 @@ trait ManagesServiceGroups
         $actor  = auth()->user();
         $record = WebAppScope::serviceGroups($actor)->whereKey($serviceGroupId)->firstOrFail();
 
-        abort_unless($actor->can('update', $record), 403);
+        abort_unless($actor->can('update', $record) && $actor->role !== UserRole::FamilyLeader, 403);
 
         $record->update(['is_active' => ! $record->is_active]);
         $this->syncInactiveServiceGroupBeneficiaries($record);

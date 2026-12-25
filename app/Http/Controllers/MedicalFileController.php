@@ -35,6 +35,7 @@ class MedicalFileController extends Controller
         return Storage::disk('private')->download(
             $medicalFile->file_path,
             $medicalFile->title . '.' . pathinfo($medicalFile->file_path, PATHINFO_EXTENSION),
+            ['Cache-Control' => 'private, no-store'],
         );
     }
 }

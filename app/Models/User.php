@@ -12,6 +12,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Facades\Crypt;
+use Illuminate\Support\Facades\DB;
 use Throwable;
 
 class User extends Authenticatable implements FilamentUser, HasAvatar
@@ -103,6 +104,17 @@ class User extends Authenticatable implements FilamentUser, HasAvatar
     }
 
     // ── Helpers ──
+
+    /**
+     * Sign this account out everywhere except the given session.
+     */
+    public function endOtherSessions(?string $keepSessionId = null): void
+    {
+        DB::table('sessions')
+            ->where('user_id', $this->id)
+            ->when($keepSessionId, fn ($query) => $query->where('id', '!=', $keepSessionId))
+            ->delete();
+    }
 
     /**
      * Peppered blind-index hash for personal-code lookups.
