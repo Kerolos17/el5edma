@@ -70,12 +70,12 @@ class GoogleAuthController extends Controller
         // New Google visitor: route them through the SAME review path —
         // an encrypted, time-limited payload carries the verified identity
         // to the completion form (group + role + password + consent).
-        $token = Crypt::encrypt([
+        $token = Crypt::encryptString((string) json_encode([
             'email'   => $email,
             'name'    => (string) $googleUser->getName(),
             'exp'     => now()->addMinutes(30)->getTimestamp(),
             'purpose' => 'google-registration',
-        ]);
+        ], JSON_UNESCAPED_UNICODE));
 
         return redirect()->route('registration.google.form', ['token' => $token]);
     }
@@ -159,12 +159,13 @@ class GoogleAuthController extends Controller
     private function decodeGooglePayload(string $token): ?array
     {
         try {
-            $payload = Crypt::decrypt($token);
+            // JSON, never unserialize(): the token comes from the URL.
+            $payload = json_decode(Crypt::decryptString($token), true);
         } catch (Throwable) {
             return null;
         }
 
-        if (($payload['purpose'] ?? null) !== 'google-registration') {
+        if (! is_array($payload) || ($payload['purpose'] ?? null) !== 'google-registration') {
             return null;
         }
 

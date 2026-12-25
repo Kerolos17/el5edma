@@ -142,12 +142,12 @@ class GoogleAuthTest extends TestCase
 
     public function test_expired_or_tampered_token_is_rejected(): void
     {
-        $token = Crypt::encrypt([
+        $token = Crypt::encryptString((string) json_encode([
             'email'   => 'late@example.com',
             'name'    => 'Late',
             'exp'     => now()->subMinutes(5)->getTimestamp(),
             'purpose' => 'google-registration',
-        ]);
+        ]));
 
         $this->get(route('registration.google.form', ['token' => $token]))
             ->assertRedirect(route('filament.admin.auth.login'));
@@ -166,11 +166,24 @@ class GoogleAuthTest extends TestCase
 
     private function googleToken(string $email, string $name): string
     {
-        return Crypt::encrypt([
+        return Crypt::encryptString((string) json_encode([
             'email'   => $email,
             'name'    => $name,
             'exp'     => now()->addMinutes(30)->getTimestamp(),
             'purpose' => 'google-registration',
+        ]));
+    }
+
+    public function test_serialized_payload_in_token_is_never_unserialized(): void
+    {
+        $token = Crypt::encrypt([
+            'email'   => 'serialized@example.com',
+            'name'    => 'Serialized',
+            'exp'     => now()->addMinutes(5)->getTimestamp(),
+            'purpose' => 'google-registration',
         ]);
+
+        $this->get(route('registration.google.form', ['token' => $token]))
+            ->assertRedirect(route('filament.admin.auth.login'));
     }
 }
